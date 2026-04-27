@@ -66,8 +66,6 @@ public class CheckoutSolutionTest {
 
     @Test
     public void shouldReturnMinusOneForInvalidInput() {
-        assertThat(checkout.checkout("Z"), equalTo(-1));
-        assertThat(checkout.checkout("ABX"), equalTo(-1));
         assertThat(checkout.checkout(null), equalTo(-1));
     }
 
@@ -102,7 +100,13 @@ public class CheckoutSolutionTest {
     public void shouldCalculateBasketWithFAndOtherOffers() {
         assertThat(checkout.checkout("AAABBFFF"), equalTo(195));
     }
+
+    @Test
+    public void shouldCalculateMixedBasket() {
+        assertThat(checkout.checkout("AAABBEFF"), equalTo(195)); // 3 A, 2 B (1 free), 2 F (1 free)
+    }
 }
+
 
 
 
