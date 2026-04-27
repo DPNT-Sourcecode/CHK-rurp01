@@ -21,6 +21,19 @@ public class CheckoutSolution {
 
         int total = 0;
 
+        // Group offer: any 3 of S, T, X, Y, Z for 45
+        int groupCount = count['S' - 'A'] + count['T' - 'A'] + count['X' - 'A'] + count['Y' - 'A'] + count['Z' - 'A'];
+        int groupOffers = groupCount / 3;
+
+        total += groupOffers * 45;
+
+        int toRemove = groupOffers * 3;
+        toRemove = removeGroupItems(count, 'S', toRemove);
+        toRemove = removeGroupItems(count, 'T', toRemove);
+        toRemove = removeGroupItems(count, 'X', toRemove);
+        toRemove = removeGroupItems(count, 'Y', toRemove);
+        removeGroupItems(count, 'Z', toRemove);
+
         // A
         int a = count['A' - 'A'];
         total += (a / 5) * 200;
@@ -131,5 +144,13 @@ public class CheckoutSolution {
 
         return total;
     }
+
+    private int removeGroupItems(int[] count, char item, int toRemove){
+        int index = item - 'A';
+        int removed = Math.min(count[index], toRemove);
+        count[index] -= removed;
+        return toRemove - removed;
+    }
 }
+
 
