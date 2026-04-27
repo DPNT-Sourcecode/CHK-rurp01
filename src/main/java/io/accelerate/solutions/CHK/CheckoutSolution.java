@@ -11,6 +11,7 @@ public class CheckoutSolution {
         int countC = 0;
         int countD = 0;
         int countE = 0;
+        int countF = 0;
 
         for(char sku: skus.toCharArray()){
             if(sku == 'A'){
@@ -23,6 +24,8 @@ public class CheckoutSolution {
                 countD++;
             }else if(sku == 'E') {
                 countE++;
+            }else if(sku == 'F') {
+                countF++;
             }else {
                 return -1;
             }
@@ -54,7 +57,13 @@ public class CheckoutSolution {
         total += countD * 15;
         total += countE * 40;
 
+        // F (3 for price of 2)
+        total += (countF / 3) * 20;
+        countF = countF % 3;
+        total += countF * 10;
+
         return total;
     }
 }
+
 

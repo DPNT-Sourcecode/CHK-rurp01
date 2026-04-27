@@ -26,6 +26,7 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("C"), equalTo(20));
         assertThat(checkout.checkout("D"), equalTo(15));
         assertThat(checkout.checkout("E"), equalTo(40));
+        assertThat(checkout.checkout("F"), equalTo(10));
     }
 
     @Test
@@ -64,6 +65,7 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("EEEBB"), equalTo(150)); // 3 E get 1 B free, 1 B
     }
 }
+
 
 
 
