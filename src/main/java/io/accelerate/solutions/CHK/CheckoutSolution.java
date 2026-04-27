@@ -88,7 +88,7 @@ public class CheckoutSolution {
         // P
         int p = count['P' - 'A'];
         total += (p / 5) * 200;
-        p %= 2;
+        p %= 5;
         total += p * 50;
 
         // Q
@@ -132,3 +132,4 @@ public class CheckoutSolution {
         return total;
     }
 }
+
