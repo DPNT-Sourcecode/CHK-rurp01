@@ -31,7 +31,7 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("H"), equalTo(10));
         assertThat(checkout.checkout("I"), equalTo(35));
         assertThat(checkout.checkout("J"), equalTo(60));
-        assertThat(checkout.checkout("K"), equalTo(80));
+        assertThat(checkout.checkout("K"), equalTo(70));
         assertThat(checkout.checkout("L"), equalTo(90));
         assertThat(checkout.checkout("M"), equalTo(15));
         assertThat(checkout.checkout("N"), equalTo(40));
@@ -39,7 +39,7 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("P"), equalTo(50));
         assertThat(checkout.checkout("Q"), equalTo(30));
         assertThat(checkout.checkout("R"), equalTo(50));
-        assertThat(checkout.checkout("S"), equalTo(30));
+        assertThat(checkout.checkout("S"), equalTo(20));
         assertThat(checkout.checkout("T"), equalTo(20));
         assertThat(checkout.checkout("U"), equalTo(40));
         assertThat(checkout.checkout("V"), equalTo(50));
@@ -106,3 +106,4 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("AAABBEFF"), equalTo(235)); // 3 A, 2 B (1 free), 2 F (1 free)
     }
 }
+
