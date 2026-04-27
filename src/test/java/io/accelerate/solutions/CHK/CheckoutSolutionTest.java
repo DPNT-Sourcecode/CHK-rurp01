@@ -46,4 +46,3 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout(null), equalTo(-1));
     }
 }
-
