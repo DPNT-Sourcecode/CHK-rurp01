@@ -28,6 +28,7 @@ public class CheckoutSolution {
         total += groupOffers * 45;
 
         int toRemove = groupOffers * 3;
+
         toRemove = removeGroupItems(count, 'Z', toRemove);
         toRemove = removeGroupItems(count, 'S', toRemove);
         toRemove = removeGroupItems(count, 'T', toRemove);
@@ -152,3 +153,4 @@ public class CheckoutSolution {
         return toRemove - removed;
     }
 }
+
