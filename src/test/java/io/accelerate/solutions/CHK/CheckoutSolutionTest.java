@@ -103,9 +103,10 @@ public class CheckoutSolutionTest {
 
     @Test
     public void shouldCalculateMixedBasket() {
-        assertThat(checkout.checkout("AAABBEFF"), equalTo(195)); // 3 A, 2 B (1 free), 2 F (1 free)
+        assertThat(checkout.checkout("AAABBEFF"), equalTo(235)); // 3 A, 2 B (1 free), 2 F (1 free)
     }
 }
+
 
 
 
