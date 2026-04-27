@@ -82,9 +82,9 @@ public class CheckoutSolution {
 
         // K
         int k = count['K' - 'A'];
-        total += (k / 2) * 150;
+        total += (k / 2) * 120;
         k %= 2;
-        total += k * 80;
+        total += k * 70;
 
         // L
         total += count['L' - 'A'] * 90;
@@ -114,7 +114,7 @@ public class CheckoutSolution {
         total += count['R' - 'A'] * 50;
 
         // S
-        total += count['S' - 'A'] * 30;
+        total += count['S' - 'A'] * 20;
 
         // T
         total += count['T' - 'A'] * 20;
@@ -134,13 +134,13 @@ public class CheckoutSolution {
         total += count['W' - 'A'] * 20;
 
         // X
-        total += count['X' - 'A'] * 90;
+        total += count['X' - 'A'] * 17;
 
         // Y
-        total += count['Y' - 'A'] * 10;
+        total += count['Y' - 'A'] * 20;
 
         // Z
-        total += count['Z' - 'A'] * 50;
+        total += count['Z' - 'A'] * 21;
 
         return total;
     }
@@ -152,5 +152,6 @@ public class CheckoutSolution {
         return toRemove - removed;
     }
 }
+
 
 
