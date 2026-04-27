@@ -77,9 +77,9 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("FFFF"), equalTo(30)); // 3 for price of 2 + 1 F
         assertThat(checkout.checkout("FFFFFF"), equalTo(40)); // 6 for price of 4
     }
+
+    @Test
+    public void shouldCalculateBasketWithFAndOtherOffers() {
+        assertThat(checkout.checkout("AAABBFFF"), equalTo(195));
+    }
 }
-
-
-
-
-
