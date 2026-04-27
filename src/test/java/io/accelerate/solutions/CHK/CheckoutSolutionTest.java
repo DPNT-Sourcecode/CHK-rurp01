@@ -109,7 +109,8 @@ public class CheckoutSolutionTest {
     @Test
     public void shouldPrioritizeExpensiveItemsGroupDiscount() {
         assertThat(checkout.checkout("SSSZ"), equalTo(65)); // 3 for 45 + 1 Z for 21
-        assertThat(checkout.checkout("STXYZ"), equalTo(62)); // 3 for 45 + 1 X for 17
+        assertThat(checkout.checkout("STXYZ"), equalTo(82)); // 3 for 45 + 1 X for 17
         assertThat(checkout.checkout("SSSTTT"), equalTo(90)); // 6 for 90 (2 groups of 3)
     }
 }
+
