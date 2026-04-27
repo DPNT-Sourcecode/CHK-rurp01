@@ -25,12 +25,16 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("B"), equalTo(30));
         assertThat(checkout.checkout("C"), equalTo(20));
         assertThat(checkout.checkout("D"), equalTo(15));
+        assertThat(checkout.checkout("E"), equalTo(40));
     }
 
     @Test
     public void shouldApplyOfferForA() {
         assertThat(checkout.checkout("AAA"), equalTo(130));
         assertThat(checkout.checkout("AAAA"), equalTo(180));
+        assertThat(checkout.checkout("AAAAA"), equalTo(200));
+        assertThat(checkout.checkout("AAAAAA"), equalTo(250));
+        assertThat(checkout.checkout("AAAAAAAA"), equalTo(330));
     }
 
     @Test
@@ -46,3 +50,4 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout(null), equalTo(-1));
     }
 }
+

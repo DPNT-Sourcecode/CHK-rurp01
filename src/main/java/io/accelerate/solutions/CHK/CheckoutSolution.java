@@ -10,6 +10,7 @@ public class CheckoutSolution {
         int countB = 0;
         int countC = 0;
         int countD = 0;
+        int countE = 0;
 
         for(char sku: skus.toCharArray()){
             if(sku == 'A'){
@@ -18,20 +19,42 @@ public class CheckoutSolution {
                 countB++;
             }else if(sku == 'C'){
                 countC++;
-            }else if(sku == 'D'){
+            }else if(sku == 'D') {
                 countD++;
+            }else if(sku == 'E') {
+                countE++;
             }else {
                 return -1;
             }
         }
 
+        // 2 E get one B free
+        int freeB = countE / 2;
+        countB = Math.max(0, countB - freeB);
+
         int total = 0;
 
-        total += (countA / 3) * 130 + (countA % 3) * 50;
-        total += (countB / 2) * 45 + (countB % 2) * 30;
+        // A: favor bigger offer first
+        total += (countA / 5) * 200;
+        countA = countA % 5;
+
+        total += (countA / 3) * 130;
+        countA = countA % 3;
+
+        total += countA * 50;
+
+        // B
+        total += (countB / 2) * 45;
+        countB = countB % 2;
+
+        total += countB * 30;
+
+        // C, D, E
         total += countC * 20;
         total += countD * 15;
+        total += countE * 40;
 
         return total;
     }
 }
+
