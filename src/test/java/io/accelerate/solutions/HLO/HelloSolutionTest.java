@@ -18,8 +18,9 @@ public class HelloSolutionTest {
 
     @Test
     public void shouldReturnHelloMessageWithName() {
-        assertThat(hello.hello("World"), equalTo("Hello world!"));
+        assertThat(hello.hello("Alice"), equalTo("Hello, Alice!"));
     }
 
 }
+
 
