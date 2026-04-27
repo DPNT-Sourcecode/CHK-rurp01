@@ -64,7 +64,21 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("EEEEBB"), equalTo(160)); // 4 E get 2 B free
         assertThat(checkout.checkout("EEEBB"), equalTo(150)); // 3 E get 1 B free, 1 B
     }
+
+    @Test
+    public void shouldCalculateItemF() {
+        assertThat(checkout.checkout("F"), equalTo(10));
+        assertThat(checkout.checkout("FF"), equalTo(20));
+    }
+
+    @Test
+    public void shouldApplyOfferForF() {
+        assertThat(checkout.checkout("FFF"), equalTo(20)); // 3 for price of 2
+        assertThat(checkout.checkout("FFFF"), equalTo(30)); // 3 for price of 2 + 1 F
+        assertThat(checkout.checkout("FFFFFF"), equalTo(40)); // 6 for price of 4
+    }
 }
+
 
 
 
