@@ -51,6 +51,12 @@ public class CheckoutSolutionTest {
     }
 
     @Test
+    public void shouldCalculateMultipleItemsWithoutOffer() {
+        assertThat(checkout.checkout("ABCD"), equalTo(115));
+        assertThat(checkout.checkout("ABCDE"), equalTo(155));
+    }
+
+    @Test
     public void shouldApplyOfferForEGettingBFree() {
         assertThat(checkout.checkout("EEB"), equalTo(80)); // 2 E get 1 B free
         assertThat(checkout.checkout("EEEB"), equalTo(120)); // 3 E get 1 B free
@@ -58,5 +64,6 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("EEEBB"), equalTo(150)); // 3 E get 1 B free, 1 B
     }
 }
+
 
 
