@@ -152,7 +152,3 @@ public class CheckoutSolution {
         return toRemove - removed;
     }
 }
-
-
-
-

@@ -44,9 +44,9 @@ public class CheckoutSolutionTest {
         assertThat(checkout.checkout("U"), equalTo(40));
         assertThat(checkout.checkout("V"), equalTo(50));
         assertThat(checkout.checkout("W"), equalTo(20));
-        assertThat(checkout.checkout("X"), equalTo(90));
-        assertThat(checkout.checkout("Y"), equalTo(10));
-        assertThat(checkout.checkout("Z"), equalTo(50));
+        assertThat(checkout.checkout("X"), equalTo(17));
+        assertThat(checkout.checkout("Y"), equalTo(20));
+        assertThat(checkout.checkout("Z"), equalTo(21));
     }
 
     @Test
@@ -105,5 +105,11 @@ public class CheckoutSolutionTest {
     public void shouldCalculateMixedBasket() {
         assertThat(checkout.checkout("AAABBEFF"), equalTo(235)); // 3 A, 2 B (1 free), 2 F (1 free)
     }
-}
 
+    @Test
+    public void shouldPrioritizeExpensiveItemsGroupDiscount() {
+        assertThat(checkout.checkout("SSSZ"), equalTo(65)); // 3 for 45 + 1 Z for 21
+        assertThat(checkout.checkout("STXYZ"), equalTo(62)); // 3 for 45 + 1 X for 17
+        assertThat(checkout.checkout("SSSTTT"), equalTo(90)); // 6 for 90 (2 groups of 3)
+    }
+}
