@@ -6,62 +6,130 @@ public class CheckoutSolution {
             return -1;
         }
 
-        int countA = 0;
-        int countB = 0;
-        int countC = 0;
-        int countD = 0;
-        int countE = 0;
-        int countF = 0;
+        int[] count = new int[26];
 
         for(char sku: skus.toCharArray()){
-            if(sku == 'A'){
-                countA++;
-            }else if(sku == 'B'){
-                countB++;
-            }else if(sku == 'C'){
-                countC++;
-            }else if(sku == 'D') {
-                countD++;
-            }else if(sku == 'E') {
-                countE++;
-            }else if(sku == 'F') {
-                countF++;
-            }else {
+            if(sku < 'A' || sku > 'Z')
                 return -1;
-            }
+            count[sku - 'A']++;
         }
 
-        // 2 E get one B free
-        int freeB = countE / 2;
-        countB = Math.max(0, countB - freeB);
+        count['B' - 'A'] = Math.max(0, count['B' - 'A'] - count['E' - 'A'] / 2);
+        count['M' - 'A'] = Math.max(0, count['M' - 'A'] - count['N' - 'A'] / 3);
+        count['Q' - 'A'] = Math.max(0, count['Q' - 'A'] - count['R' - 'A'] / 3);
+        count['U' - 'A'] -= count['U' - 'A'] / 4;
 
         int total = 0;
 
-        // A: favor bigger offer first
-        total += (countA / 5) * 200;
-        countA = countA % 5;
-
-        total += (countA / 3) * 130;
-        countA = countA % 3;
-
-        total += countA * 50;
+        // A
+        int a = count['A' - 'A'];
+        total += (a / 5) * 200;
+        a %= 5;
+        total += (a /3) * 130;
+        a %= 3;
+        total += a * 50;
 
         // B
-        total += (countB / 2) * 45;
-        countB = countB % 2;
+        int b = count['B' - 'A'];
+        total += (b / 2) * 45;
+        b %= 2;
+        total += b * 30;
 
-        total += countB * 30;
+        // C
+        int c = count['C' - 'A'] * 20;
 
-        // C, D, E
-        total += countC * 20;
-        total += countD * 15;
-        total += countE * 40;
+        // D
+        int d = count['D' - 'A'] * 15;
 
-        // F (3 for price of 2)
-        total += (countF / 3) * 20;
-        countF = countF % 3;
-        total += countF * 10;
+        // E
+        int e = count['E' - 'A'] * 40;
+
+        // F
+        int f = count['F' - 'A'];
+        total += (f / 3) * 20;
+        f %= 3;
+        total += f * 10;
+
+        // G
+        total += count['G' - 'A'] * 20;
+
+        // H
+        int h = count['H' - 'A'];
+        total += (h / 10) * 80;
+        h %= 10;
+        total += (h /5) * 45;
+        h %= 5;
+        total += h * 10;
+
+        // I
+        total += count['I' - 'A'] * 35;
+
+        // J
+        total += count['J' - 'A'] * 60;
+
+        // K
+        int k = count['K' - 'A'];
+        total += (k / 2) * 150;
+        k %= 2;
+        total += k * 80;
+
+        // L
+        total += count['L' - 'A'] * 90;
+
+        // M
+        total += count['M' - 'A'] * 15;
+
+        // N
+        total += count['N' - 'A'] * 40;
+
+        // O
+        total += count['O' - 'A'] * 10;
+
+        // P
+        int p = count['P' - 'A'];
+        total += (p / 5) * 200;
+        p %= 2;
+        total += p * 50;
+
+        // Q
+        int q = count['Q' - 'A'];
+        total += (q / 3) * 80;
+        q %= 3;
+        total += q * 30;
+
+        // R
+        total += count['R' - 'A'] * 50;
+
+        // S
+        total += count['S' - 'A'] * 30;
+
+        // T
+        total += count['T' - 'A'] * 20;
+
+        // U
+        total += count['U' - 'A'] * 40;
+
+        // V
+        int v = count['V' - 'A'];
+        total += (v / 3) * 130;
+        v %= 3;
+        total += (v / 2) * 90;
+        v %= 2;
+        total += v * 50;
+
+        // W
+        total += count['W' - 'A'] * 20;
+
+        // X
+        total += count['X' - 'A'] * 90;
+
+        // Y
+        total += count['Y' - 'A'] * 10;
+
+        // Z
+        total += count['Z' - 'A'] * 50;
 
         return total;
     }
 }
+
