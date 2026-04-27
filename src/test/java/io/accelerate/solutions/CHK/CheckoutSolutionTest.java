@@ -45,9 +45,18 @@ public class CheckoutSolutionTest {
 
     @Test
     public void shouldReturnMinusOneForInvalidInput() {
-        assertThat(checkout.checkout("E"), equalTo(-1));
+        assertThat(checkout.checkout("Z"), equalTo(-1));
         assertThat(checkout.checkout("ABX"), equalTo(-1));
         assertThat(checkout.checkout(null), equalTo(-1));
     }
+
+    @Test
+    public void shouldApplyOfferForEGettingBFree() {
+        assertThat(checkout.checkout("EEB"), equalTo(80)); // 2 E get 1 B free
+        assertThat(checkout.checkout("EEEB"), equalTo(120)); // 3 E get 1 B free
+        assertThat(checkout.checkout("EEEEBB"), equalTo(160)); // 4 E get 2 B free
+        assertThat(checkout.checkout("EEEBB"), equalTo(150)); // 3 E get 1 B free, 1 B
+    }
 }
+
 
