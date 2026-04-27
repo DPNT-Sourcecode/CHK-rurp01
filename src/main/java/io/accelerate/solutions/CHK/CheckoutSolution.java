@@ -25,7 +25,7 @@ public class CheckoutSolution {
         int a = count['A' - 'A'];
         total += (a / 5) * 200;
         a %= 5;
-        total += (a /3) * 130;
+        total += (a / 3) * 130;
         a %= 3;
         total += a * 50;
 
@@ -36,13 +36,13 @@ public class CheckoutSolution {
         total += b * 30;
 
         // C
-        int c = count['C' - 'A'] * 20;
+        total += count['C' - 'A'] * 20;
 
         // D
-        int d = count['D' - 'A'] * 15;
+        total += count['D' - 'A'] * 15;
 
         // E
-        int e = count['E' - 'A'] * 40;
+        total += count['E' - 'A'] * 40;
 
         // F
         int f = count['F' - 'A'];
@@ -132,4 +132,5 @@ public class CheckoutSolution {
         return total;
     }
 }
+
 
